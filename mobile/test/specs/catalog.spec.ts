@@ -9,8 +9,7 @@ describe('Catalog', () => {
     await catalog.waitForLoaded();
   });
 
-  it('product details show the same name and price as the catalog card', async () => {
-    const name = 'Sauce Labs Backpack';
+  for (const name of ['Sauce Labs Backpack', 'Sauce Labs Bike Light']) it(`product details for "${name}" show the catalog name and price`, async () => {
     await catalog.openProduct(name);
     await expect(product.title).toHaveText(name);
     await expect(product.price).toHaveText(usd(PRICES[name]));

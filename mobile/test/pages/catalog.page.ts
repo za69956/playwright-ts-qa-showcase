@@ -19,6 +19,7 @@ class CatalogPage {
   /** Only the product image is tappable on a card, so find the card by its title and tap its image. */
   async openProduct(name: string) {
     await scrollToText(name).waitForDisplayed();
+    await driver.pause(800); // let the list settle after the scroll fling, or the tap lands on another card
     await $(`//*[@text="${name}"]/../*[@resource-id="${PKG}:id/productIV"]`).click();
     await expect(byId('productTV')).toHaveText(name);
   }
