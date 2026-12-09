@@ -7,8 +7,7 @@ import { cartTotal, usd } from '../data.js';
 async function add(name: string, qty = 1) {
   await catalog.openProduct(name);
   await product.addToCart(qty);
-  await driver.back();
-  await catalog.waitForLoaded();
+  await catalog.goTo();
 }
 
 describe('Cart', () => {

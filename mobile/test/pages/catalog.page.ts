@@ -43,6 +43,13 @@ class CatalogPage {
   async openMenu() {
     await byDesc('View menu').click();
   }
+
+  /** Back to the catalog through the side menu (system Back on a product page closes the app, see BUGS.md MOBILE-01). */
+  async goTo() {
+    await this.openMenu();
+    await scrollToText('Catalog').click();
+    await this.waitForLoaded();
+  }
 }
 
 export default new CatalogPage();
