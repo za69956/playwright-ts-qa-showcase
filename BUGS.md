@@ -16,3 +16,29 @@ Found while writing the suite. Each one has a test that reproduces it.
 
 **Impact:** direct money loss; ledger totals no longer reconcile with the payment provider.
 **Fix hint:** reject when `refunded + amount > total`, inside the same lock or transaction as the update.
+
+## BUG-02 · Medium · No rate limit on sign-in (password brute force)
+
+**Where:** `POST /api/login` · OWASP API2 Broken Authentication
+**Test:** `tests/api/security.spec.ts` › "BUG-02: repeated failed logins must be throttled" (`test.fail`)
+
+**Steps:** send 20 wrong passwords for `demo@shop.test` in a row.
+**Expected:** after a few failures the API answers `429 Too Many Requests` (or locks the account for a while).
+**Actual:** all 20 attempts get `401`; there is no limit, so a password list can be tried at full speed.
+**Fix hint:** per-account and per-IP throttling with back-off; alert on spikes.
+
+## BUG-03 · Medium · Malformed JSON returns a stack trace with server paths
+
+**Where:** any JSON endpoint, e.g. `POST /api/quote` with body `{bad` · OWASP API8 Security Misconfiguration
+**Test:** `tests/api/security.spec.ts` › "BUG-03: malformed JSON must not return a stack trace" (`test.fail`)
+
+**Expected:** `400` with a short JSON error, e.g. `{ "error": "invalid JSON" }`.
+**Actual:** `400` with the default Express HTML error page: full stack trace, absolute server paths and library names (`body-parser`, `raw-body`).
+**Impact:** tells an attacker the stack, versions and file layout. **Fix hint:** a JSON error handler, and `NODE_ENV=production`.
+
+## BUG-04 · Low · `X-Powered-By: Express` header on every response
+
+**Where:** all responses · OWASP API8 Security Misconfiguration
+**Test:** `tests/api/security.spec.ts` › "BUG-04: responses must not advertise the server framework" (`test.fail`)
+
+**Fix hint:** `app.disable('x-powered-by')` (or use `helmet`).
