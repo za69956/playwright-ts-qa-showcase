@@ -41,6 +41,13 @@ export const config: WebdriverIO.Config = {
     if (passed) return;
     const name = `${test.parent} - ${test.title}`.replace(/[^\w-]+/g, '_').slice(0, 120);
     await browser.saveScreenshot(path.join(OUT, 'screenshots', `${name}.png`));
-    fs.writeFileSync(path.join(OUT, 'screenshots', `${name}.xml`), await browser.getPageSource());
+    const source = await browser.getPageSource();
+    fs.writeFileSync(path.join(OUT, 'screenshots', `${name}.xml`), source);
+    // Short summary of what was on screen, so the CI log alone is enough to triage.
+    const seen = [...source.matchAll(/(?:text|content-desc|resource-id)="([^"]+)"/g)]
+      .map((m) => m[1].replace('com.saucelabs.mydemoapp.android:id/', '#'))
+      .filter((v, i, a) => v && a.indexOf(v) === i)
+      .slice(0, 60);
+    console.log(`On screen at failure: ${seen.join(' | ')}`);
   },
 };
