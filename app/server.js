@@ -2,6 +2,7 @@
 const express = require('express');
 const crypto = require('crypto');
 const path = require('path');
+const assistant = require('./assistant');
 
 const USERS = [
   { id: 'u1', email: 'demo@shop.test', password: 'demo123', name: 'Demo Buyer' },
@@ -106,6 +107,23 @@ app.post('/api/orders/:id/refunds', auth, (req, res) => {
   o.refunds.push({ amount, at: new Date().toISOString() });
   o.status = o.refunded >= o.total ? 'refunded' : 'partially_refunded';
   res.status(201).json(o);
+});
+
+// Support assistant (RAG bot). Sign-in is optional; it is needed only for order lookups.
+app.post('/api/assistant', (req, res) => {
+  const m = /^Bearer (.+)$/.exec(req.get('authorization') || '');
+  const user = m ? state.tokens.get(m[1]) : undefined;
+  if (m && !user) return res.status(401).json({ error: 'unauthorized' });
+  const message = req.body && req.body.message;
+  if (typeof message !== 'string') return res.status(422).json({ error: 'message must be a string' });
+  res.json(assistant.answer(message, { user, orders: state.orders }));
+});
+
+// Knowledge-base documents, so an evaluator can check that answers are grounded in their sources.
+app.get('/api/assistant/kb/:id', (req, res) => {
+  const doc = assistant.KB.find((d) => d.id === req.params.id);
+  if (!doc) return res.status(404).json({ error: 'document not found' });
+  res.json(doc);
 });
 
 app.post('/api/test/reset', (_req, res) => { reset(); res.status(204).end(); });

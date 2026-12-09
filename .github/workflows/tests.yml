@@ -30,7 +30,7 @@ jobs:
         run: npm run typecheck
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Run Playwright tests (API, desktop Chrome, Pixel 7)
+      - name: Run Playwright tests (API, LLM eval, desktop Chrome, Pixel 7)
         run: npx playwright test
       - name: Upload HTML report
         if: ${{ !cancelled() }}

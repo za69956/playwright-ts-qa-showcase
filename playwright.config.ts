@@ -20,6 +20,7 @@ export default defineConfig({
   },
   projects: [
     { name: 'api', testDir: './tests/api' },
+    { name: 'llm-eval', testDir: './tests/llm' },
     { name: 'desktop-chrome', testDir: './tests/ui', use: { ...devices['Desktop Chrome'], ...(channel ? { channel } : {}) } },
     { name: 'mobile-android', testDir: './tests/ui', use: { ...devices['Pixel 7'], ...(channel ? { channel } : {}) } },
   ],
