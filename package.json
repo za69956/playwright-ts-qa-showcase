@@ -1,0 +1,24 @@
+{
+  "name": "playwright-ts-qa-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright + TypeScript test suite (UI, API, accessibility) for a small demo shop with checkout, VAT and refunds.",
+  "scripts": {
+    "start": "node app/server.js",
+    "test": "playwright test",
+    "test:ui": "playwright test tests/ui",
+    "test:api": "playwright test tests/api",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}

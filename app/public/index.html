@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo Shop</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1d2330; }
+    header { background: #0f2a3a; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+    main { max-width: 880px; margin: 20px auto; padding: 0 16px; }
+    section { background: #fff; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+    .card { border: 1px solid #dde1e7; border-radius: 6px; padding: 12px; }
+    button { background: #1f6f8b; color: #fff; border: 0; border-radius: 4px; padding: 8px 14px; cursor: pointer; }
+    button:disabled { background: #8a97a3; }
+    label { display: block; margin: 8px 0 4px; }
+    input, select { padding: 6px; width: 100%; max-width: 280px; box-sizing: border-box; }
+    table { width: 100%; border-collapse: collapse; }
+    td, th { text-align: left; padding: 4px 6px; border-bottom: 1px solid #eee; }
+    .error { color: #b00020; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<header><strong>Demo Shop</strong><span id="user" data-testid="user-name"></span></header>
+<main>
+  <section id="login-view" aria-labelledby="login-title">
+    <h1 id="login-title">Sign in</h1>
+    <form id="login-form">
+      <label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+      <p><button type="submit">Sign in</button></p>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <div id="shop-view" hidden>
+    <section aria-labelledby="catalog-title">
+      <h1 id="catalog-title">Catalog</h1>
+      <div id="catalog" class="grid"></div>
+    </section>
+    <section aria-labelledby="cart-title">
+      <h2 id="cart-title">Cart</h2>
+      <table aria-label="Cart lines"><tbody id="cart-lines"></tbody></table>
+      <label for="country">Billing country</label>
+      <select id="country"><option value="UA">Ukraine</option><option value="DE">Germany</option><option value="PL">Poland</option></select>
+      <label for="discount">Discount code</label><input id="discount" type="text">
+      <p id="quote-error" class="error" role="alert"></p>
+      <table aria-label="Order summary"><tbody>
+        <tr><th scope="row">Subtotal</th><td data-testid="subtotal">0.00</td></tr>
+        <tr><th scope="row">Discount</th><td data-testid="discount">0.00</td></tr>
+        <tr><th scope="row">VAT</th><td data-testid="vat">0.00</td></tr>
+        <tr><th scope="row">Total</th><td data-testid="total">0.00</td></tr>
+      </tbody></table>
+      <p><button id="place-order" disabled>Place order</button></p>
+    </section>
+  </div>
+
+  <section id="confirm-view" hidden aria-labelledby="confirm-title">
+    <h1 id="confirm-title">Thank you!</h1>
+    <p>Order <strong data-testid="order-id"></strong> is paid. Total charged: <strong data-testid="order-total"></strong> EUR.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
