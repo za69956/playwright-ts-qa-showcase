@@ -3,6 +3,8 @@
 [![tests](https://github.com/za69956/playwright-ts-qa-showcase/actions/workflows/tests.yml/badge.svg)](https://github.com/za69956/playwright-ts-qa-showcase/actions/workflows/tests.yml)
 · **[Latest HTML test report](https://za69956.github.io/playwright-ts-qa-showcase/)**
 
+![Suite overview](docs/cover.png)
+
 A test suite I built to show how I automate a web app where **the money has to add up**: cart, discount, VAT by country, idempotent payment and refunds. The system under test is a small demo shop included in this repo (`app/`), so the suite runs the same way locally and in CI. All data is fictional.
 
 ## What is covered (40 tests)
