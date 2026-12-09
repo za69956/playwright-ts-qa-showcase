@@ -12,9 +12,16 @@ export const PRICES: Record<string, number> = {
 export const usd = (n: number) => `$ ${n.toFixed(2)}`;
 
 export const cartTotal = (lines: { name: string; qty: number }[]) =>
-  lines.reduce((s, l) => s + Math.round(PRICES[l.name] * 100) * l.qty, 0) / 100;
+  lines.reduce((s, l) => s + Math.round(priceOf(l.name) * 100) * l.qty, 0) / 100;
 
 export const USERS = {
   valid: { name: 'bod@example.com', pass: '10203040' },
   locked: { name: 'alice@example.com', pass: '10203040' },
+};
+
+/** Price of a catalog item; colour variants like "Sauce Labs Backpack (red)" cost the same as the base product. */
+export const priceOf = (title: string) => {
+  const base = title.replace(/ \([^)]*\)$/, '');
+  if (!(base in PRICES)) throw new Error(`no expected price for "${title}"`);
+  return PRICES[base];
 };

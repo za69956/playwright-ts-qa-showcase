@@ -16,12 +16,20 @@ class CatalogPage {
     await expect(this.title).toHaveText('Products');
   }
 
-  /** Only the product image is tappable on a card, so find the card by its title and tap its image. */
-  async openProduct(name: string) {
-    await scrollToText(name).waitForDisplayed();
-    await driver.pause(800); // let the list settle after the scroll fling, or the tap lands on another card
-    await $(`//*[@text="${name}"]/../*[@resource-id="${PKG}:id/productIV"]`).click();
-    await expect(byId('productTV')).toHaveText(name);
+  /**
+   * Opens the product card at a position in the grid (1-based) by tapping its image, the only
+   * tappable part of a card, and returns the product name shown on the details page.
+   * Only some positions are safe: the 2nd card crashes the app (BUGS.md MOBILE-02).
+   */
+  async openCard(position = 1): Promise<string> {
+    await $(`(//*[@resource-id="${PKG}:id/productIV"])[${position}]`).click();
+    const title = byId('productTV');
+    await title.waitUntil(async () => (await title.getText()) !== 'Products', { timeoutMsg: 'product details did not open' });
+    return title.getText();
+  }
+
+  async firstCardTitle(): Promise<string> {
+    return $(`(//*[@resource-id="${PKG}:id/titleTV"])[1]`).getText();
   }
 
   /** Price texts of the product cards currently on screen, top to bottom, e.g. ["$ 7.99", ...]. */
@@ -45,7 +53,7 @@ class CatalogPage {
     await byDesc('View menu').click();
   }
 
-  /** Back to the catalog through the side menu (system Back on a product page closes the app, see BUGS.md MOBILE-01). */
+  /** Back to the catalog through the side menu (system Back on a product page closes the app: BUGS.md MOBILE-01). */
   async goTo() {
     await this.openMenu();
     await scrollToText('Catalog').click();
