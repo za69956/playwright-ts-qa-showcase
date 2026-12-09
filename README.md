@@ -24,6 +24,10 @@ A test suite I built to show how I automate a web app where **the money has to a
 - **Data-driven** cases for pricing, validation and refund amounts.
 - **CI** (GitHub Actions): type check, Chromium with system deps, API + desktop + mobile projects, HTML report as an artifact and on GitHub Pages; trace, screenshot and video kept on failure, one retry in CI.
 
+## Related: manual test plan
+
+[Stripe checkout test plan (PDF, 2 pages)](docs/stripe-test-plan/Stripe-Checkout-Test-Plan-Sample.pdf): risks, Stripe test cards, 18 cases for payments, 3D Secure, webhooks, refunds and disputes, entry/exit criteria and a sample run report. The same money rules this suite automates.
+
 ## Run it locally
 
 ```bash
