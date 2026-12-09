@@ -62,3 +62,14 @@ Found while writing the suite. Each one has a test that reproduces it.
 **Expected:** the current policy: free for orders over 50 EUR, cited from "Shipping and delivery".
 **Actual:** "Delivery to Germany costs 9 EUR for every order", cited from "Shipping and delivery (archived 2024)". The old page is still in the index and wins the retrieval.
 **Fix hint:** remove archived pages from the index or filter on `current`; add a freshness check to the eval gate (the suite already flags any answer that cites an archived document).
+
+## MOBILE-02 · High · Android app crashes when the second product card is tapped
+
+**Where:** Sauce Labs My Demo App (Android), catalog screen · found by the Appium suite in `mobile/`
+**Test:** `mobile/test/specs/catalog.spec.ts` › "MOBILE-02: tapping the second product card crashes the app"
+
+**Steps:** open the app, tap the image of the second product in the catalog ("Sauce Labs Backpack (green)" in the default sort).
+**Expected:** the product details page opens, as it does for the first card.
+**Actual:** the app closes ("My Demo App keeps stopping"), and the user is back on the home screen. Seen on an API 30 emulator in CI.
+**Likely cause (from the app source):** the catalog click handler reads `meta[position].intValue()` from an array whose second element is `null` (and which has only 6 entries), so position 2 throws a `NullPointerException`.
+**Note:** this demo app ships some defects on purpose for training; this one is caught and documented the same way a real crash would be.
