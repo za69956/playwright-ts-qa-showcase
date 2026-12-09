@@ -53,7 +53,7 @@ class CatalogPage {
     await byDesc('View menu').click();
   }
 
-  /** Back to the catalog through the side menu (system Back on a product page closes the app: BUGS.md MOBILE-01). */
+  /** Back to the catalog through the side menu, the way a user would. */
   async goTo() {
     await this.openMenu();
     await scrollToText('Catalog').click();
