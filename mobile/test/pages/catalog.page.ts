@@ -1,4 +1,4 @@
-import { byDesc, byId, allById, scrollToText } from './selectors.js';
+import { PKG, byDesc, byId, allById, scrollToText } from './selectors.js';
 
 export const SORT = {
   priceAsc: 'Ascending order by price',
@@ -16,8 +16,11 @@ class CatalogPage {
     await expect(this.title).toHaveText('Products');
   }
 
+  /** Only the product image is tappable on a card, so find the card by its title and tap its image. */
   async openProduct(name: string) {
-    await scrollToText(name).click();
+    await scrollToText(name).waitForDisplayed();
+    await $(`android=new UiSelector().text("${name}").fromParent(new UiSelector().resourceId("${PKG}:id/productIV"))`).click();
+    await expect(byId('productTV')).toHaveText(name);
   }
 
   /** Price texts of the product cards currently on screen, top to bottom, e.g. ["$ 7.99", ...]. */
